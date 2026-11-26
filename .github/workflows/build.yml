@@ -1,0 +1,56 @@
+name: Test and build InfinityFree ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, pdo_mysql, dom, fileinfo, xml, curl, zip
+          tools: composer:v2
+          coverage: none
+      - name: Ensure writable application directories
+        run: mkdir -p bootstrap/cache storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs public/uploads/avatars
+      - name: Validate dependency manifest
+        run: composer validate --no-check-publish
+      - name: Install development dependencies
+        run: composer update --prefer-dist --no-interaction --no-progress
+      - name: Configure test environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force
+          touch database/database.sqlite
+          php artisan migrate --seed --force
+      - name: Check PHP syntax
+        run: find app bootstrap config database routes tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Check installer and entry points
+        run: php -l setup.php && php -l index.php && php -l public/index.php
+      - name: Compile Blade views
+        run: php artisan view:cache
+      - name: Run authentication, CRUD, validation and mail tests
+        run: php artisan test
+      - name: Clear local caches
+        run: php artisan optimize:clear
+      - name: Install production dependencies
+        run: composer install --no-dev --prefer-dist --optimize-autoloader --no-interaction --no-progress
+      - name: Package complete hosting ZIP
+        run: python3 scripts/package.py
+      - name: Upload hosting package
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnzoTSA4-InfinityFree
+          path: build/EnzoTSA4-InfinityFree.zip
+          if-no-files-found: error
+      - name: Save resolved dependency versions
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnzoTSA4-composer-lock
+          path: composer.lock
