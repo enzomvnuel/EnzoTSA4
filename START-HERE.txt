@@ -1,0 +1,67 @@
+ENZOTSA4 — START HERE
+
+This is the Laravel SOURCE project based on your updated EnzoTFA7 interface.
+It is not the dependency-bundled hosting package. PHP and Composer downloads
+were unavailable in the preparation workspace. No Laravel tests have been
+executed there. The included GitHub build runs the tests before producing the
+complete hosting ZIP. Do not upload this source ZIP directly to InfinityFree.
+
+RECOMMENDED: BUILD USING GITHUB (NO LOCAL PHP NEEDED)
+
+1. Extract EnzoTSA4-Source.zip on your computer.
+2. Create a new, empty GitHub repository named EnzoTSA4. Upload the CONTENTS of the extracted
+   EnzoTSA4 folder as raw files, including .github/workflows/build.yml,
+   .htaccess, .env.example, app, routes, resources, database, tests, and scripts.
+   composer.json must be in the repository root, not one folder below it.
+   Do not upload the source ZIP itself as your raw project submission.
+3. If your upload method skips the hidden .github directory, use GitHub's
+   Add file > Create new file. Name it .github/workflows/build.yml, paste the
+   contents of that file from this package, and commit it.
+4. Open the repository's Actions tab. If prompted, enable workflows.
+5. Select "Test and build InfinityFree ZIP" and choose Run workflow.
+   A push to main or master also starts it automatically.
+6. Wait for the run to finish successfully. A failure is not a finished build;
+   open the failing step and correct it before deploying.
+7. Download the artifact "EnzoTSA4-InfinityFree" from that workflow run.
+8. Extract the downloaded artifact wrapper on your computer. Inside is the
+   actual EnzoTSA4-InfinityFree.zip to upload to your hosting File Manager.
+9. Also download EnzoTSA4-composer-lock and add composer.lock to your repository
+   so your submission records the exact dependency versions.
+
+INFINITYFREE SETUP
+
+10. Back up your previous site. Use a fresh site directory/domain for EnzoTSA4.
+    Do not extract this application over your existing EnzoTFA7 installation.
+11. Create a new, EMPTY MySQL database in your hosting control panel. Note the
+    MySQL hostname, full database name, username, and database password.
+12. Set PHP to 8.3 or newer if your hosting control panel offers a choice.
+13. Upload and extract EnzoTSA4-InfinityFree.zip INSIDE your site's htdocs.
+    htdocs/index.php and htdocs/vendor/autoload.php must exist. Avoid an extra
+    EnzoTSA4 folder between htdocs and those files. Include hidden .htaccess.
+14. In File Manager, open htdocs/storage/app/installer.key. Copy its one-time
+    key privately. Never place that key in a public repository or screenshot.
+15. Visit https://YOUR-DOMAIN/setup.php and enter that key, your full website
+    URL, the MySQL details, and a recipient email address for task notifications.
+16. Click Create my workspace. The installer creates .env with a new APP_KEY,
+    migrates the database, adds sample records, then locks itself.
+17. Follow Create my account. Register your own name, username, email, and
+    password. There is no shared/default login password for the sample users.
+18. Delete setup.php after a successful setup if desired. Setup is already
+    disabled by storage/app/installed.lock; do not remove that lock file.
+
+VERIFY THE ASSESSMENT
+
+19. Log out. Confirm /, /tasks, /profile and /about open publicly. Opening
+    /tasks/create must redirect to /login.
+20. Log in. Create a task, edit its details, change it to done, and save.
+21. Open Emails in the navigation. Exactly one new completion record should
+    appear. In File Manager also inspect htdocs/storage/logs/mail.log for the
+    actual generated email. The log is private, not a public website URL.
+22. Edit the same done task and save again. No additional email should appear.
+23. Archive a task. It disappears from the public board but remains in the
+    database with is_archived=1. Use Archived tasks to restore it.
+24. Submit BOTH your GitHub repository URL and your live website URL.
+
+The default log mailer is allowed by the activity and does not deliver inbox
+email. SMTP is optional; configuration is documented in README.md.
+More detail: README.md, docs/REQUIREMENTS.md, docs/TESTING.md.

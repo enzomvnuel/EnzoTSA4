@@ -1,0 +1,2 @@
+<div class="field"><label for="name">Full name</label><input id="name" name="name" required maxlength="120" value="{{ old('name',$user->name ?? '') }}" autocomplete="name"></div>
+<div class="field"><label for="username">Username</label><input id="username" name="username" required maxlength="40" pattern="[A-Za-z0-9_-]+" value="{{ old('username',$user->username ?? '') }}" aria-describedby="username-help"><span id="username-help" class="small">Letters, numbers, underscores, and hyphens.</span></div>

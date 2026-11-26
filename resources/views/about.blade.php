@@ -1,0 +1,6 @@
+@extends('layouts.app')
+@section('title','About')
+@section('content')
+<div class="page-head"><div class="eyebrow">About the project</div><h1>Built for a more organized day.</h1><p>EnzoTSA4 is a Tasks for Today Management System for IT0049 Technical Summative Assessment 4.</p></div>
+<section class="content-card"><h2>Plan, update, and finish.</h2><p>Browse the task board without an account. After logging in, create tasks, edit their details and status, or archive work without permanently deleting its record.</p><p>Each task has a title, description, due date, priority, and status. The board shows active records; archived records have a separate management page.</p><h2>Completion notifications</h2><p>Changing a task from pending or in progress to done generates an email to the configured recipient. Saving the same completed task again does not generate another email. Reopening and later completing it is a new completion.</p><h2>Project foundations</h2><p>This project carries forward the customer accounts, user accounts, profile photos, colors, and responsive interface from EnzoTFA7, with Laravel MVC and Breeze authentication.</p><a class="button" href="{{ route('tasks.index') }}">Explore the task board &rarr;</a></section>
+@endsection

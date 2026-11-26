@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('title','Account Settings')
+@section('content')
+<div class="form-shell"><div class="page-head"><div class="eyebrow">My account</div><h1>Your settings.</h1><p>Update your profile, password, or account preferences.</p></div>
+<section class="content-card"><h2>Profile details</h2><form method="POST" action="{{ route('profile.update') }}">@csrf @method('PATCH')<div class="field"><label for="name">Full name</label><input id="name" name="name" required maxlength="120" value="{{ old('name',$user->name) }}"></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required value="{{ old('email',$user->email) }}"></div><div class="actions"><a class="button secondary" href="{{ route('users.edit',$user) }}">Change profile photo</a><button type="submit">Save profile</button></div></form></section>
+<section class="content-card"><h2>Change password</h2><form method="POST" action="{{ route('password.update') }}">@csrf @method('PUT')<div class="field"><label for="current_password">Current password</label><input id="current_password" name="current_password" type="password" required autocomplete="current-password"></div>@include('partials.password-fields')<div class="actions"><button type="submit">Update password</button></div></form></section>
+<section class="content-card"><h2>Delete my account</h2><p class="small">This permanently removes your login account. Shared task records remain available.</p><form method="POST" action="{{ route('profile.destroy') }}" data-confirm="Permanently delete your login account? This cannot be undone.">@csrf @method('DELETE')<div class="field"><label for="delete_password">Confirm current password</label><input id="delete_password" name="password" type="password" required autocomplete="current-password"></div><button class="danger" type="submit">Delete my account</button></form></section>
+</div>
+@endsection
