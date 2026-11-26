@@ -1,0 +1,12 @@
+RewriteEngine On
+# Block private source, dependencies, configuration, logs and exports.
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|tests|vendor|docs|scripts)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:artisan|composer\.(?:json|lock)|phpunit\.xml|README\.md|LICENSE|.*\.(?:sql|sqlite|log|bak|zip))$ - [F,L,NC]
+RewriteRule ^public/uploads/.*\.(?:php[0-9]?|phtml|phar|html?|svg|js)$ - [F,L,NC]
+RewriteRule ^public(?:/index\.php)?/?$ - [F,L,NC]
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
